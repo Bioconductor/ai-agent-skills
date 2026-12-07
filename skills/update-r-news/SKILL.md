@@ -2,7 +2,7 @@
 name: update-r-news
 description: Draft or update an R package NEWS file from git commit history, examining diffs when commit messages are vague
 metadata:
-  version: 1.3.1
+  version: 1.4.0
   category: r-packages
   author: bioconductor
   tags: r-packages, documentation, git, changelog, news, bioconductor
@@ -92,9 +92,9 @@ Look for added, removed, or changed exports, generics, classes, methods, argumen
 
 ### 6. Choose Categories
 
-Use the category headings the NEWS file already has, and match its version heading style (e.g. `# pkgname 1.18.0` or `# Changes in version 1.18.0`) and bullet marker. Introduce a new heading only if the user asks.
+Use the category headings the NEWS file already has, and match its version heading style (e.g. `# pkgname 1.18.0` or `# Changes in version 1.18.0`) and bullet marker. For a breaking change or deprecation with no suitable existing heading, add `SIGNIFICANT USER-VISIBLE CHANGES` or `DEPRECATED AND DEFUNCT`, respectively, rather than filing it under a less accurate heading such as `BUG FIXES`. Otherwise introduce a new heading only if the user asks.
 
-If the file has entries but no category headings, don't add any. If the file is new, propose this default set and let the user change it, including only headings that receive entries:
+If the file has entries but no category headings, don't add any except for breaking changes or deprecations as above. If the file is new, propose this default set and let the user change it, including only headings that receive entries:
 
 | Heading | Changes |
 | --- | --- |
@@ -141,7 +141,7 @@ Bioconductor requires each change to be a list element; don't write prose paragr
 
 ### 8. Confirm, Then Write
 
-Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found). Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
+Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found), and list any added category headings so the user can choose to fold them into existing ones. Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
 
 ## Examples
 
