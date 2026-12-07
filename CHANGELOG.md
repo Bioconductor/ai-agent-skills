@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **update-r-news** (v1.3.1 → v1.4.0) - Adds an appropriate standard heading for a breaking
+  change or deprecation when no existing heading fits, and lists added headings in the preview.
 - **adr-author** (v1.1.2 → v1.1.3) - The ADR heading escapes the full stop after its number
   (`# NNNN\. Title`), so sites that title pages from the first heading keep the number.
 - **bioc-howto** (v1.0.0 → v1.1.0) - Adds the `## Usage`, `## Prerequisites`, `## Process` and
