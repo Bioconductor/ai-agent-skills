@@ -90,24 +90,26 @@ Look for added, removed, or changed exports, generics, classes, methods, argumen
 
 `NAMESPACE` can change in layout without changing in meaning: a new roxygen2 version may regroup or reorder directives. Compare the set of `export()`, `import*()`, and `S3method()` directives before and after, and treat a layout-only change as internal.
 
+**Breaking changes.** Flag any change that can break existing user code or change its results: a removed or renamed export, class, method, or argument; a new required argument; a changed default or return value. For a Bioconductor package at `1.0.0` or higher, a feature that has appeared in a release must not be removed or renamed in one step. Bioconductor's [Deprecation Guidelines](https://contributions.bioconductor.org/deprecation.html) require `.Deprecated()` in one release cycle, `.Defunct()` in the next, and removal in the one after. A change that skips these steps is a defect to raise in Step 8, not a routine entry. A feature added and removed within the same devel cycle needs neither the guidelines nor an entry.
+
 ### 6. Choose Categories
 
-Use the category headings the NEWS file already has, and match its version heading style (e.g. `# pkgname 1.18.0` or `# Changes in version 1.18.0`) and bullet marker. For a breaking change or deprecation with no suitable existing heading, add `SIGNIFICANT USER-VISIBLE CHANGES` or `DEPRECATED AND DEFUNCT`, respectively, rather than filing it under a less accurate heading such as `BUG FIXES`. Otherwise introduce a new heading only if the user asks.
-
-If the file has entries but no category headings, don't add any except for breaking changes or deprecations as above. If the file is new, propose this default set and let the user change it, including only headings that receive entries:
+Match the file's version heading style (e.g. `# pkgname 1.18.0` or `# Changes in version 1.18.0`) and bullet marker, and use its category headings where they fit. Maintainers may use headings of their own. Where a heading is needed, suggest one from R's own [NEWS](https://cran.r-project.org/doc/manuals/r-devel/NEWS.html), in capitals as Bioconductor NEWS files write them, and in R's order:
 
 | Heading | Changes |
 | --- | --- |
-| `NEW FEATURES` | New exported functions, classes, methods, vignettes |
-| `SIGNIFICANT USER-VISIBLE CHANGES` | Breaking changes, renamed arguments, changed defaults |
-| `BUG FIXES AND MINOR IMPROVEMENTS` | Fixes, plus internal changes: dependencies, documentation, CI, tests |
-| `DEPRECATED AND DEFUNCT` | Deprecated or removed exports |
+| `SIGNIFICANT USER-VISIBLE CHANGES` | Breaking changes flagged in Step 5 that went through deprecation or have no deprecation path (e.g. a changed default) |
+| `NEW FEATURES` | New exported functions, classes, methods, arguments, vignettes |
+| Topic headings, e.g. `INSTALLATION`, `DOCUMENTATION`, `GRAPHICS` | A group of related changes: `INSTALLATION` for changed dependencies or system requirements |
+| `DEPRECATED AND DEFUNCT` | Exports deprecated with `.Deprecated()`, made defunct with `.Defunct()`, or removed |
+| `BUG FIXES` | Fixes |
 
-Internal changes get an `INTERNAL CHANGES` heading only if the file already has one.
+When an entry fits none of the file's headings, add the suitable heading from this table, in R's order, rather than fitting the entry under a less accurate one. A breaking change or deprecation never goes under a bug-fix heading. If the file has entries but no category headings, add headings only for these. For a new file, use only headings that receive entries.
 
+- Keep the file's own headings, such as `BUG FIXES AND MINOR IMPROVEMENTS` or `INTERNAL CHANGES`. Otherwise omit changes with no effect on users (CI, tests, refactoring).
 - Omit commits that only change `Version:` in `DESCRIPTION`, including the release-bump commits.
 - Combine commits about the same change (e.g. a fix and its follow-up tests) into one entry.
-- If the category is uncertain, use `BUG FIXES AND MINOR IMPROVEMENTS` (or the file's equivalent) and mark the entry `# TODO: verify category` (`% TODO: verify category` in `NEWS.Rd`) for the user to resolve in Step 8.
+- If the category is uncertain, use `BUG FIXES` (or the file's equivalent) and mark the entry `# TODO: verify category` (`% TODO: verify category` in `NEWS.Rd`) for the user to resolve in Step 8.
 
 ### 7. Draft the Entries
 
@@ -124,7 +126,7 @@ Bioconductor requires each change to be a list element; don't write prose paragr
         + NEW FEATURES
         o Description of new feature
 
-        + BUG FIXES AND MINOR IMPROVEMENTS
+        + BUG FIXES
         o Description of fix (#12, @username)
 ```
 
@@ -141,7 +143,7 @@ Bioconductor requires each change to be a list element; don't write prose paragr
 
 ### 8. Confirm, Then Write
 
-Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found), and list any added category headings so the user can choose to fold them into existing ones. Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
+Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found), and list any added category headings. List the breaking changes from Step 5 that skip deprecation and recommend restoring the old name or behaviour behind `.Deprecated()` before the release. Draft them as user-visible changes only if the user confirms the break is deliberate. Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
 
 ## Examples
 
@@ -155,7 +157,7 @@ e4f5a6b API update
 9a8b7c6 Merge pull request #45 from user/tse-input
 ```
 
-The diff of `e4f5a6b` shows `returnSamples()` gained a required `assay` argument; the diff of `c7d8e9f` touches only a non-exported helper. The body of `9a8b7c6` gives the PR title "Add support for TreeSummarizedExperiment input", and the lookup for #45 returns `contributor`. The existing `NEWS.md` uses the default headings, `# Changes in version` version headings, and `-` bullets:
+The diff of `e4f5a6b` shows `returnSamples()` gained a required `assay` argument; the diff of `c7d8e9f` touches only a non-exported helper. The body of `9a8b7c6` gives the PR title "Add support for TreeSummarizedExperiment input", and the lookup for #45 returns `contributor`. The existing `NEWS.md` has `NEW FEATURES`, `SIGNIFICANT USER-VISIBLE CHANGES`, and `BUG FIXES AND MINOR IMPROVEMENTS` headings, `# Changes in version` version headings, and `-` bullets:
 
 ```markdown
 # Changes in version 1.20.0
@@ -173,7 +175,7 @@ The diff of `e4f5a6b` shows `returnSamples()` gained a required `assay` argument
 - Internal changes to sample lookup
 ```
 
-The preview flags the last two entries as drafted from diffs, not commit messages.
+The preview flags the last two entries as drafted from diffs, not commit messages. It also flags the new required `assay` argument as a breaking change on a released function, and recommends giving `assay` a default that keeps the old behaviour. The entry stays under `SIGNIFICANT USER-VISIBLE CHANGES` only once the user confirms the break is deliberate.
 
 ### Example 2: New submission with pre-release headings
 
