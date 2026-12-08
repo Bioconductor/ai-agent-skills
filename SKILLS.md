@@ -377,7 +377,8 @@ Skills for analyzing, documenting, and developing R/Bioconductor packages follow
 - Finds the most recent Bioconductor devel-version bump commit ("bump x.y.z version to odd y...") and retrieves all commits since then
 - Extracts PR titles from merge commits when available
 - Inspects the diffs of commits whose messages don't say what changed for users
-- Categorises changes using existing headings, adding a standard heading when needed for breaking changes or deprecations
+- Keeps the file's own headings, suggesting R's NEWS headings when no existing one fits
+- Flags breaking changes that skip Bioconductor's deprecation guidelines
 - Shows a full preview and asks for confirmation before writing to disk
 
 **Output**: A drafted NEWS block shown for review; upon confirmation, the updated NEWS file on disk with the new version block prepended.

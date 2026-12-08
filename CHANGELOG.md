@@ -8,8 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- **update-r-news** (v1.3.1 → v1.4.0) - Adds an appropriate standard heading for a breaking
-  change or deprecation when no existing heading fits, and lists added headings in the preview.
+- **update-r-news** (v1.3.1 → v1.4.0) - Suggests category headings from R's own NEWS, in R's order
+  (`SIGNIFICANT USER-VISIBLE CHANGES`, `NEW FEATURES`, topic headings such as `INSTALLATION`,
+  `DEPRECATED AND DEFUNCT`, `BUG FIXES`), while keeping a maintainer's own headings. An entry
+  that fits none of the file's headings gets a suitable added heading, listed in the preview,
+  instead of being filed under a less accurate one.
+  Breaking changes to features already in a Bioconductor release are flagged. When one skips
+  the Bioconductor deprecation guidelines, the preview recommends `.Deprecated()` instead of
+  drafting a routine entry.
 - **adr-author** (v1.1.2 → v1.1.3) - The ADR heading escapes the full stop after its number
   (`# NNNN\. Title`), so sites that title pages from the first heading keep the number.
 - **bioc-howto** (v1.0.0 → v1.1.0) - Adds the `## Usage`, `## Prerequisites`, `## Process` and
