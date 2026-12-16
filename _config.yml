@@ -25,3 +25,15 @@ defaults:
       path: "templates"
     values:
       nav_exclude: true
+  -
+    scope:
+      path: "docs/adr/[0-9]*.md"
+    values:
+      parent: "Architecture Decision Records"
+  -
+    scope:
+      path: "docs/adr/template.md"
+    values:
+      parent: "Architecture Decision Records"
+      title: "ADR template"
+      nav_order: 1

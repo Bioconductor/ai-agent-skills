@@ -1,3 +1,11 @@
+---
+layout: default
+title: Architecture Decision Records
+nav_order: 7
+has_children: true
+has_toc: false
+permalink: /docs/adr/
+---
 # Architecture Decision Records (ADR)
 
 This directory contains records of significant design and architecture decisions.
