@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **adr-author** (v1.1.2 → v1.1.3) - The ADR heading escapes the full stop after its number
+  (`# NNNN\. Title`), so sites that title pages from the first heading keep the number.
 - **bioc-howto** (v1.0.0 → v1.1.0) - Adds the `## Usage`, `## Prerequisites`, `## Process` and
   `## Examples` sections CI requires. The process says to report when no how-to fits and suggest
   `bioc-pkg-finder`, and to switch how-tos when the user's data differs in kind from the one

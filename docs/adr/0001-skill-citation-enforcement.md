@@ -1,4 +1,4 @@
-# 0001. Centralized Agent Skill Citation Enforcement
+# 0001\. Centralized Agent Skill Citation Enforcement
 
 - **Status:** Accepted
 - **Date:** 2026-07-28

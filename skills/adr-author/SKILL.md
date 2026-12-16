@@ -2,7 +2,7 @@
 name: adr-author
 description: Write a new Architecture Decision Record following the established Nygard format and conventions.
 metadata:
-  version: 1.1.2
+  version: 1.1.3
   category: meta
   author: bioconductor
   tags: adr, architecture, documentation, decision
@@ -27,12 +27,13 @@ Write a new Architecture Decision Record (ADR) in the Nygard format, with the co
 - **Filename:** `NNNN-kebab-title.md`, where `NNNN` is the highest existing number plus 1, zero-padded.
 - **Format:** a metadata block, then `Context` → `Decision` → `Alternatives considered` → `Consequences`.
   ```markdown
-  # NNNN. <Title in sentence case>
+  # NNNN\. <Title in sentence case>
 
   - **Status:** Accepted   (or: Proposed | Superseded by NNNN)
   - **Date:** YYYY-MM-DD
   - **Deciders:** <Names>
   ```
+- **Heading:** escape the full stop after the number, `NNNN\.`: unescaped, `0001. ` reads as a Markdown numbered list, and sites that title pages from the first heading drop the number.
 - **Supersession:** Never rewrite an accepted ADR's Context, Decision, or Consequences to say something it did not say. Write a new ADR that says `supersedes MMMM`, and mark the old one `Superseded by NNNN`. Only the old record's status and forward reference change. Prefer to give them as a short banner under the old record's metadata block naming what changed, with the original prose untouched below it, over a bare status line: a reader who lands on the old record needs to know what is still in force.
 - **Partial correction:** When a later ADR changes part of an earlier one that otherwise stands, do not mark the earlier one superseded or deprecated, since both retire a whole record. Name the amended part in its Status line and add a banner directly under the metadata block saying what changed and what still stands:
 

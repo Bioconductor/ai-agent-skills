@@ -1,4 +1,4 @@
-# 0002. Federated Protocol Repositories
+# 0002\. Federated Protocol Repositories
 
 - **Status:** Accepted; decision §1 amended 2026-09-11
 - **Date:** 2026-08-08

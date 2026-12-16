@@ -33,3 +33,7 @@ These are not in Nygard's text.
 - v1.1.0 added the scoping guidance, corrected the supersession rule, and corrected the Nygard
   attribution of `Alternatives considered` (see `CHANGELOG.md`).
 - v1.1.1 trimmed the skill under AGENTS.md § Only What an Agent Wouldn't Do Unprompted.
+- **Escaped heading number.** `# NNNN\. Title` keeps the number in page titles that Jekyll's
+  `jekyll-titles-from-headings` (on by default on GitHub Pages) derives by rendering the heading as
+  Markdown, where `0001. ` starts a numbered list. With the number kept, a just-the-docs sidebar
+  sorts ADRs by number.

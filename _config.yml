@@ -36,4 +36,3 @@ defaults:
     values:
       parent: "Architecture Decision Records"
       title: "ADR template"
-      nav_order: 1

@@ -1,4 +1,4 @@
-# 0003. Mirror upstream Bioconductor policy rather than fork it
+# 0003\. Mirror upstream Bioconductor policy rather than fork it
 
 - **Status:** Accepted
 - **Date:** 2026-09-03
