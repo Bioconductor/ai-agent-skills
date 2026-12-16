@@ -10,7 +10,7 @@ metadata:
 
 # validate-skill
 
-Validate that a skill conforms to bioconductor standards.
+Validate that a skill conforms to Bioconductor standards.
 
 ## Usage
 

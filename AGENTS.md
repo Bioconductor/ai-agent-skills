@@ -17,7 +17,7 @@ nav_order: 4
 
 ## Purpose
 
-This document defines the canonical behavior rules that ALL AI agents must follow to work with bioconductor's skill repository. It establishes a platform-agnostic contract: agents adapt to this standard, not the other way around.
+This document defines the canonical behavior rules that ALL AI agents must follow to work with Bioconductor's skill repository. It establishes a platform-agnostic contract: agents adapt to this standard, not the other way around.
 
 ## Core Principles
 
@@ -332,7 +332,7 @@ See [AGENTS.md](../AGENTS.md) for canonical behavior and [SKILLS.md](../SKILLS.m
 
 ## Maintenance
 
-**Maintained by**: bioconductor
+**Maintained by**: Bioconductor
 
 **When to update**:
 - New compliance criteria identified

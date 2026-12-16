@@ -162,5 +162,5 @@ After generating instructions:
 
 ---
 
-**Maintainers**: bioconductor
+**Maintainers**: Bioconductor
 **Purpose**: Shared standards and templates for R package instruction generation

@@ -1,6 +1,6 @@
 # Development Patterns
 
-For complete Bioconductor and bioconductor standards, see:
+For complete Bioconductor standards, see:
 - [Core Bioconductor standards](../../skills/create-package-instructions/templates/bioconductor-development.md)
 - [Bioconductor conventions](../../skills/create-package-instructions/templates/bioconductor-standards.md)
 

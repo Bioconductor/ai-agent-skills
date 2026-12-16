@@ -1,5 +1,5 @@
 title: Bioconductor AI Agent Skills
-description: Portable, platform-agnostic AI agent skills for bioconductor
+description: Portable, platform-agnostic AI agent skills for Bioconductor
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-redirect-from

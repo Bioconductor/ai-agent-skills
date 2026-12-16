@@ -10,7 +10,7 @@ parent: Installation
 The simplest portable approach is to give Copilot a short bootstrap prompt such as:
 
 ```text
-Use the bioconductor AI agent skills from this repository: /path/to/ai-agent-skills.
+Use the Bioconductor AI agent skills from this repository: /path/to/ai-agent-skills.
 Start with SKILLS.md to find the best matching skill.
 Then read the corresponding skills/<skill-name>/SKILL.md file and follow it.
 If more than one skill matches, list the options briefly and choose the best fit.
@@ -25,7 +25,7 @@ This is not the same as installed persistent skills, but it is the simplest natu
 
 ## Persistent setup for Copilot Agent in VS Code
 
-Open VS Code, then add the bioconductor skills you want to use to Copilot's skill locations.
+Open VS Code, then add the Bioconductor skills you want to use to Copilot's skill locations.
 
 1. Clone the repository if needed:
    ```bash
@@ -50,7 +50,7 @@ Open VS Code, then add the bioconductor skills you want to use to Copilot's skil
 To confirm the setup worked, ask:
 
 ```text
-What bioconductor skills do I have?
+What Bioconductor skills do I have?
 ```
 
 To use the skills, ask naturally. For example:

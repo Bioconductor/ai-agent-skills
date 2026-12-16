@@ -4,7 +4,7 @@ title: Home
 nav_order: 1
 permalink: /
 ---
-# bioconductor AI Agent Skills
+# Bioconductor AI Agent Skills
 
 [Contributions](CONTRIBUTING.md) are made by PR and checked for structural correctness by automated [structural validation](https://github.com/Bioconductor/ai-agent-skills/actions/workflows/validate-skills.yml); PRs also receive automated GitHub Copilot review feedback on skill quality.
 
@@ -37,7 +37,7 @@ See [AGENTS.md](AGENTS.md) for detailed requirements and [SKILL_STANDARD.md](SKI
 
 ## Quick Start
 1. Install the skills on your platform (see [instructions/](instructions/))
-2. Ask your agent: "What bioconductor skills do I have?" to confirm
+2. Ask your agent: "What Bioconductor skills do I have?" to confirm
 3. Use natural language to invoke skills (see [USAGE.md](USAGE.md) for examples)
 
 ## Usage Examples

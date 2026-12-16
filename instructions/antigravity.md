@@ -21,5 +21,5 @@ This should download all skills and store them locally at ~/.agents/ai-agent-ski
 To test persistence, start a new conversation and ask the agent to recall the skills you shared. For example:
 
 ```
-What bioconductor skills do I have?
+What Bioconductor skills do I have?
 ```

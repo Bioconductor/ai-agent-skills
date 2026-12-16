@@ -64,7 +64,7 @@ Infrastructure and workflow skills for working with this repository itself.
 
 ### check-bioconductor-skills
 
-**Purpose**: List and verify installed bioconductor skills
+**Purpose**: List and verify installed Bioconductor skills
 
 **Location**: `skills/check-bioconductor-skills/SKILL.md`
 
@@ -73,7 +73,7 @@ Infrastructure and workflow skills for working with this repository itself.
 
 **Invocation**:
 - "What skills are available?"
-- "List bioconductor skills"
+- "List Bioconductor skills"
 
 **Output**: List of available skills and setup status
 
@@ -119,7 +119,7 @@ Infrastructure and workflow skills for working with this repository itself.
 
 ## R/Bioconductor Package Skills
 
-Skills for analyzing, documenting, and developing R/Bioconductor packages following bioconductor conventions.
+Skills for analyzing, documenting, and developing R/Bioconductor packages following Bioconductor conventions.
 
 ### analyze-r-package
 
@@ -469,4 +469,4 @@ than to Bioconductor, so the skill versions with it. See the amendment to
 
 **Last Updated**: 2026-11-24
 **Version**: 2.2.0
-**Maintained by**: bioconductor
+**Maintained by**: Bioconductor

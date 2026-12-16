@@ -4,7 +4,7 @@ title: Contributing
 nav_order: 6
 ---
 # Contributing
-Thank you for your interest in contributing to bioconductor AI Agent Skills!
+Thank you for your interest in contributing to Bioconductor AI Agent Skills!
 
 ## What You Can Contribute
 

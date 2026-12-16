@@ -73,7 +73,7 @@ Use this instead of the plugins to point Claude Code at a local checkout.
 
 2. Add to `~/.claude/CLAUDE.md`:
    ```markdown
-   # bioconductor AI Agent Skills
+   # Bioconductor AI Agent Skills
 
    See: `/path/to/ai-agent-skills/SKILLS.md`
    Behavior Standard: `/path/to/ai-agent-skills/AGENTS.md`
