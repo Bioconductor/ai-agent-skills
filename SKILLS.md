@@ -305,6 +305,37 @@ Skills for analyzing, documenting, and developing R/Bioconductor packages follow
 
 ---
 
+### cran-release
+
+**Purpose**: Prepare an R package release for CRAN - R CMD check --as-cran on old-release, release and devel R, macOS and Windows results from GitHub Actions or win-builder, a reverse dependency review, cran-comments.md, an isolated version bump commit, an annotated tag and a draft GitHub pre-release. Use it when releasing or submitting a package to CRAN, writing cran-comments.md, running win-builder, or tagging a CRAN release.
+
+**Location**: `skills/cran-release/SKILL.md`
+
+**When to use**:
+- A CRAN package's changes are merged and the next version is ready to go out
+- Writing or updating `cran-comments.md`
+- Getting Windows results from win-builder when GitHub Actions has none
+- Tagging the version bump and drafting a GitHub release from NEWS
+
+**Invocation**:
+- "Get this package ready for CRAN"
+- "Run the package through win-builder"
+- "Tag the version bump and draft a GitHub release from NEWS"
+
+**What happens**:
+- Checks the package with `test_cran_pkg.sh` from waldronlab/utils, with setup steps for R built from source or installed with rig
+- Sorts NOTEs into local-environment ones and real ones
+- Reads macOS and Windows results from the R-CMD-check workflow, and uploads to win-builder only with the user's go-ahead
+- Reviews reverse dependencies and writes `cran-comments.md`
+- Commits `cran-comments.md` first and the version bump last, then tags the bump `vX.Y.Z`
+- Gives the user any force-push commands instead of running them, and drafts the release without publishing it
+
+**Output**: Check results per platform, `cran-comments.md`, the release commits and tag, and a draft GitHub pre-release; the CRAN submission itself stays with the user
+
+**Related skills**: update-r-news, build-check-bioccheck, draft-r-package-pr
+
+---
+
 ### draft-r-package-pr
 
 **Purpose**: Check that a pull request against an R/Bioconductor package is focused and ready for review, then draft its title and description, following Bioconductor policy
@@ -429,7 +460,7 @@ than to Bioconductor, so the skill versions with it. See the amendment to
 | Category | Skills | Purpose |
 |----------|--------|---------|
 | **meta** | adr-author, check-bioconductor-skills, create-skill, document-skill, validate-skill | Repository and workflow infrastructure |
-| **r-packages** | analyze-r-package, bioc-pkg-dev, bioc-pkg-finder, bioc-pkg-review, build-check-bioccheck, create-package-instructions, draft-r-package-pr, improve-code-coverage, migrate-datapkg-to-zenodo, security-audit-r-package, update-package-instructions, update-r-news | R/Bioconductor package development |
+| **r-packages** | analyze-r-package, bioc-pkg-dev, bioc-pkg-finder, bioc-pkg-review, build-check-bioccheck, create-package-instructions, cran-release, draft-r-package-pr, improve-code-coverage, migrate-datapkg-to-zenodo, security-audit-r-package, update-package-instructions, update-r-news | R/Bioconductor package development |
 | **bioconductor-how-tos** | bioc-howto | Bioconductor data analysis practical guides |
 
 ### By Tag
@@ -459,11 +490,17 @@ than to Bioconductor, so the skill versions with it. See the amendment to
 | **code-coverage** | improve-code-coverage | Code coverage analysis |
 | **covr** | improve-code-coverage | Tools wrapping the covr package |
 | **data-access** | analyze-r-package (detects), create-package-instructions | Working with remote data |
-| **git** | draft-r-package-pr, update-r-news | Git-based workflows |
+| **git** | cran-release, draft-r-package-pr, update-r-news | Git-based workflows |
 | **pull-request** | draft-r-package-pr | Preparing pull requests for review |
 | **code-review** | draft-r-package-pr | Code review practices for authors |
 | **changelog** | update-r-news | Changelog and release note generation |
 | **news** | update-r-news | R package NEWS file management |
+| **cran** | cran-release | Releasing packages to CRAN |
+| **release** | cran-release | Version bumps, tags and release drafts |
+| **r-cmd-check** | cran-release | `R CMD check --as-cran` across R versions |
+| **win-builder** | cran-release | Windows checks on win-builder |
+| **cran-comments** | cran-release | Writing `cran-comments.md` for a submission |
+| **github-release** | cran-release | Drafting GitHub releases from NEWS |
 | **data-analysis** | bioc-howto | Practical guides for analyzing omics data |
 
 ---
