@@ -193,18 +193,29 @@ the tag with `git tag -f -a` before pushing it.
 
 ### 9. Push
 
-Run `git ls-remote <remote> refs/heads/<branch> 'refs/tags/vX.Y.Z*'`
-right before pushing or handing over a command; a lease built on an older
-reading is refused as "stale info". Push fast-forwards once asked. For
-rewritten history, don't force push: give the user the commands, with
-leases from `ls-remote`:
+Ask before pushing, naming the remote, the branch and the tag, and push
+only once the user agrees. Right before pushing or handing over a command,
+run `git ls-remote <remote> refs/heads/<branch> 'refs/tags/vX.Y.Z*'` and
+`git fetch <remote>`; a lease built on an older reading is refused as
+"stale info". What happens next depends on how the remote branch relates
+to the local one:
 
-```sh
-git push --force-with-lease=<branch>:<remote_branch_sha> <remote> <branch>
-git push --force-with-lease=refs/tags/vX.Y.Z:<remote_tag_object_sha> <remote> refs/tags/vX.Y.Z
-```
-
-A tag's lease is the tag object id (the `ls-remote` line without `^{}`).
+- **Fast-forward** (`git merge-base --is-ancestor <remote>/<branch> HEAD`
+  succeeds): push normally.
+- **Diverged, without a rewrite** (the remote has commits the local branch
+  lacks, e.g. someone else pushed): don't force push, which would drop
+  them. Show the user `git log HEAD..<remote>/<branch>`, rebuild the two
+  release commits on top of `<remote>/<branch>` as in step 7, rerun the
+  checks those new commits could affect, move the unpushed tag (step 8),
+  and ask again before pushing.
+- **Rewritten history** (the remote has an older version of the release
+  commits, as after a reorder): don't force push. Give the user the
+  commands, with leases from `ls-remote`:
+  ```sh
+  git push --force-with-lease=<branch>:<remote_branch_sha> <remote> <branch>
+  git push --force-with-lease=refs/tags/vX.Y.Z:<remote_tag_object_sha> <remote> refs/tags/vX.Y.Z
+  ```
+  A tag's lease is the tag object id (the `ls-remote` line without `^{}`).
 
 ### 10. Draft the GitHub release
 
