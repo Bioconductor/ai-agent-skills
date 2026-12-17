@@ -106,10 +106,20 @@ RUN_ID=<id> bash scripts/gha_summary.sh <owner/repo>
 ```
 
 It prints each job's result, R version, OS and check status. Logs, and so
-the versions and status, appear only once the whole run has completed. Use
-a run on the release commit or on one with an identical tree
-(`git diff <run_sha> <release_sha>` is empty). A cancelled macOS job is
-usually a runner-queue timeout, not a package failure.
+the versions and status, appear only once the whole run has completed. A
+cancelled macOS job is usually a runner-queue timeout, not a package
+failure.
+
+The workflow runs only on commits pushed to GitHub, so at this point its
+newest run is on a commit from before the release files, which stay
+uncommitted until step 7. That run counts when the only differences from
+it are the release files themselves: compare it with the working tree
+using `git diff <run_sha> --stat` and `git diff <run_sha> -- DESCRIPTION`,
+which should show nothing but `DESCRIPTION`'s `Version` line,
+`.Rbuildignore` and `cran-comments.md` (new, so not listed). If anything
+else differs, or there is no run, the branch has unpushed changes the
+workflow hasn't seen: ask the user to push it, or push it once they agree,
+and wait for the run to complete before reading it.
 
 Use win-builder when there is no Windows result, or the user or CRAN asks
 for it, and only with the user's go-ahead each time, since it uploads the
