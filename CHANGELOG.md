@@ -13,9 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `DEPRECATED AND DEFUNCT`, `BUG FIXES`), while keeping a maintainer's own headings. An entry
   that fits none of the file's headings gets a suitable added heading, listed in the preview,
   instead of being filed under a less accurate one.
-  Breaking changes to features already in a Bioconductor release are flagged. When one skips
-  the Bioconductor deprecation guidelines, the preview recommends `.Deprecated()` instead of
-  drafting a routine entry.
+  Breaking changes to released features are flagged in the preview, with a fix that depends on
+  the kind: a removal or rename that skips Bioconductor's deprecation guidelines is drafted only
+  once the maintainer confirms it (restoring the old name with `.Deprecated()` is recommended),
+  and a new required argument gets a suggested default. Internal changes (CI, tests,
+  refactoring) are now omitted unless the file has a heading for them; dependency and
+  documentation changes go under `INSTALLATION` and `DOCUMENTATION`. Files whose entries have
+  no category headings still get none.
 - **adr-author** (v1.1.2 → v1.1.3) - The ADR heading escapes the full stop after its number
   (`# NNNN\. Title`), so sites that title pages from the first heading keep the number.
 - **bioc-howto** (v1.0.0 → v1.1.0) - Adds the `## Usage`, `## Prerequisites`, `## Process` and
