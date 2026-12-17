@@ -163,8 +163,21 @@ exactly what goes to CRAN:
 1. `add cran-comments.md`: `cran-comments.md` and `.Rbuildignore`.
 2. `version bump X.Y.Z`: only the `Version` line in DESCRIPTION.
 
-To reorder or regroup afterwards, `git reset --hard <base>` and
-`git cherry-pick`, then confirm `git diff <old_head> HEAD` is empty.
+To reorder or regroup the commits afterwards, rebuild them on a new branch
+with `git cherry-pick` rather than resetting the release branch, so nothing
+is lost if a step fails. Ask the user first, and stop if `git status
+--porcelain` shows uncommitted changes. Then:
+
+```sh
+old_head=$(git rev-parse HEAD)
+git switch -c <branch>-reorder <base>      # <base>: the commit before the release commits
+git cherry-pick <cran_comments_sha> <version_bump_sha>
+git diff "$old_head" HEAD                  # must print nothing
+git branch -f <branch> HEAD && git switch <branch> && git branch -d <branch>-reorder
+```
+
+If the old commits were already pushed, the branch now needs a force push
+(step 9), and a tag on the old version bump commit has to move (step 8).
 
 ### 8. Tag
 
