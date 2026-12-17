@@ -142,6 +142,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ADR 0002 §1.
 
 ### Added
+- **cran-release** (v1.0.0) - Prepares an R package release for CRAN, up to the submission,
+  which stays with the user.
+  - Checks on old-release, release and devel R with `test_cran_pkg.sh` from waldronlab/utils,
+    with setup for R built from source or installed with rig, and sorts NOTEs into
+    local-environment and real ones.
+  - Reads macOS and Windows results from GitHub Actions (`scripts/gha_summary.sh`) and uploads
+    to win-builder by FTP (`scripts/check_win.sh`) only with the user's go-ahead.
+  - Reviews reverse dependencies and writes `cran-comments.md` from a template.
+  - Commits `cran-comments.md` first and the version bump last, tags the bump `vX.Y.Z`, hands
+    force-push commands to the user, and drafts a GitHub pre-release from NEWS.
 - **draft-r-package-pr** (v1.0.0) - Drafts the title, description, and pre-submission checks for a
   pull request against an R/Bioconductor package.
   - Title, description, and scope guidance follows the tidyteam code review principles and the

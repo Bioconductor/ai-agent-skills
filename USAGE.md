@@ -38,6 +38,9 @@ nav_order: 3
 **"I want to work on an R package..."**
 Use `analyze-r-package` to understand it, `create-package-instructions` to generate AI docs, `improve-code-coverage` or `security-audit-r-package` for quality control, `update-r-news` for release notes, and `draft-r-package-pr` to prepare a pull request for review.
 
+**"I want to release a package to CRAN..."**
+Use `cran-release` for the checks, `cran-comments.md`, the version bump, the tag and a draft GitHub release; run `update-r-news` first if NEWS isn't up to date.
+
 **"I want to move a data package's datasets out of the tarball..."**
 Use `migrate-datapkg-to-zenodo` to host them on Zenodo with BiocFileCache caching.
 

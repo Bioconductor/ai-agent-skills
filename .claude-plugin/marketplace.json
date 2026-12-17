@@ -19,6 +19,7 @@
         "./skills/bioc-pkg-review",
         "./skills/build-check-bioccheck",
         "./skills/create-package-instructions",
+        "./skills/cran-release",
         "./skills/draft-r-package-pr",
         "./skills/improve-code-coverage",
         "./skills/migrate-datapkg-to-zenodo",
