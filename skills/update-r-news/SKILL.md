@@ -90,7 +90,7 @@ Look for added, removed, or changed exports, generics, classes, methods, argumen
 
 `NAMESPACE` can change in layout without changing in meaning: a new roxygen2 version may regroup or reorder directives. Compare the set of `export()`, `import*()`, and `S3method()` directives before and after, and treat a layout-only change as internal.
 
-**Breaking changes.** Flag any change that can break existing user code or change its results: a removed or renamed export, class, method, or argument; a new required argument; a changed default or return value. For a Bioconductor package at `1.0.0` or higher, a feature that has appeared in a release must not be removed or renamed in one step. Bioconductor's [Deprecation Guidelines](https://contributions.bioconductor.org/deprecation.html) require `.Deprecated()` in one release cycle, `.Defunct()` in the next, and removal in the one after. A change that skips these steps is a defect to raise in Step 8, not a routine entry. A feature added and removed within the same devel cycle needs neither the guidelines nor an entry.
+**Breaking changes.** Flag any change to a released feature that can break existing user code or change its results: a removed or renamed export, class, method, or argument; a new required argument; a changed default or return value. Only features that have appeared in a release count, so a package below `1.0.0`, or a feature added and removed within the same devel cycle, has nothing to flag. In a Bioconductor package, a removal or rename must follow Bioconductor's [Deprecation Guidelines](https://contributions.bioconductor.org/deprecation.html): `.Deprecated()` in one release cycle, `.Defunct()` in the next, and removal in the one after. A removal or rename that skips these steps is a defect to raise in Step 8, not a routine entry. The other breaking changes have no deprecation path.
 
 ### 6. Choose Categories
 
@@ -98,18 +98,18 @@ Match the file's version heading style (e.g. `# pkgname 1.18.0` or `# Changes in
 
 | Heading | Changes |
 | --- | --- |
-| `SIGNIFICANT USER-VISIBLE CHANGES` | Breaking changes flagged in Step 5 that went through deprecation or have no deprecation path (e.g. a changed default) |
+| `SIGNIFICANT USER-VISIBLE CHANGES` | Breaking changes from Step 5 that have no deprecation path, and removals or renames that skipped deprecation once the user confirms them (Step 8) |
 | `NEW FEATURES` | New exported functions, classes, methods, arguments, vignettes |
 | Topic headings, e.g. `INSTALLATION`, `DOCUMENTATION`, `GRAPHICS` | A group of related changes: `INSTALLATION` for changed dependencies or system requirements |
-| `DEPRECATED AND DEFUNCT` | Exports deprecated with `.Deprecated()`, made defunct with `.Defunct()`, or removed |
+| `DEPRECATED AND DEFUNCT` | Steps of the deprecation cycle: `.Deprecated()`, `.Defunct()`, and the removal that follows `.Defunct()` |
 | `BUG FIXES` | Fixes |
 
-When an entry fits none of the file's headings, add the suitable heading from this table, in R's order, rather than fitting the entry under a less accurate one. A breaking change or deprecation never goes under a bug-fix heading. If the file has entries but no category headings, add headings only for these. For a new file, use only headings that receive entries.
+When an entry fits none of the file's headings, add the suitable heading from this table, in R's order, rather than fitting the entry under a less accurate one, and list the added heading in Step 8. A breaking change or deprecation never goes under a bug-fix heading. If the file has entries but no category headings, add none: put breaking changes and deprecations first in the block, and offer headings in Step 8. For a new file, use only headings that receive entries.
 
-- Keep the file's own headings, such as `BUG FIXES AND MINOR IMPROVEMENTS` or `INTERNAL CHANGES`. Otherwise omit changes with no effect on users (CI, tests, refactoring).
+- Changes with no effect on users (CI, tests, refactoring, non-exported code) go under the file's own heading for them, such as `INTERNAL CHANGES` or `BUG FIXES AND MINOR IMPROVEMENTS`; if it has none, omit them. Changed dependencies go under `INSTALLATION`, and changes to vignettes or help pages under `DOCUMENTATION`, unless the file has its own heading for them.
 - Omit commits that only change `Version:` in `DESCRIPTION`, including the release-bump commits.
 - Combine commits about the same change (e.g. a fix and its follow-up tests) into one entry.
-- If the category is uncertain, use `BUG FIXES` (or the file's equivalent) and mark the entry `# TODO: verify category` (`% TODO: verify category` in `NEWS.Rd`) for the user to resolve in Step 8.
+- If the category is uncertain, use the file's bug-fix heading, adding `BUG FIXES` if it has none, and mark the entry `# TODO: verify category` (`% TODO: verify category` in `NEWS.Rd`) for the user to resolve in Step 8.
 
 ### 7. Draft the Entries
 
@@ -143,7 +143,12 @@ Bioconductor requires each change to be a list element; don't write prose paragr
 
 ### 8. Confirm, Then Write
 
-Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found), and list any added category headings. List the breaking changes from Step 5 that skip deprecation and recommend restoring the old name or behaviour behind `.Deprecated()` before the release. Draft them as user-visible changes only if the user confirms the break is deliberate. Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
+Show the drafted block, with the entries flagged for review (uncertain category, vague commit, author not found), and list any added category headings. List the breaking changes from Step 5, with a recommendation that depends on the kind:
+- **Removal or rename that skipped deprecation** (Bioconductor packages): restore the old name and have it call `.Deprecated()`, naming the replacement. Leave the change out of the block unless the user confirms the break is deliberate; then draft it under `SIGNIFICANT USER-VISIBLE CHANGES`. If the user restores the old name instead, draft the deprecation under `DEPRECATED AND DEFUNCT`. If the user does neither yet, list the change as a to-do for the release.
+- **New required argument**: give the argument a default that keeps the old behaviour. With the default, the change is a new feature; without it, the entry stays under `SIGNIFICANT USER-VISIBLE CHANGES`.
+- **Changed default or return value**: nothing to restore; the entry stays under `SIGNIFICANT USER-VISIBLE CHANGES`.
+
+Do not write to disk until the user confirms. Then add the block above the previous release's block (in `NEWS.Rd`, after the `\name` and `\title` header), extend the existing block for the upcoming release, or create the file.
 
 ## Examples
 
@@ -157,25 +162,25 @@ e4f5a6b API update
 9a8b7c6 Merge pull request #45 from user/tse-input
 ```
 
-The diff of `e4f5a6b` shows `returnSamples()` gained a required `assay` argument; the diff of `c7d8e9f` touches only a non-exported helper. The body of `9a8b7c6` gives the PR title "Add support for TreeSummarizedExperiment input", and the lookup for #45 returns `contributor`. The existing `NEWS.md` has `NEW FEATURES`, `SIGNIFICANT USER-VISIBLE CHANGES`, and `BUG FIXES AND MINOR IMPROVEMENTS` headings, `# Changes in version` version headings, and `-` bullets:
+The diff of `e4f5a6b` shows `returnSamples()` gained a required `assay` argument; the diff of `c7d8e9f` touches only a non-exported helper. The body of `9a8b7c6` gives the PR title "Add support for TreeSummarizedExperiment input", and the lookup for #45 returns `contributor`. The existing `NEWS.md` has only `NEW FEATURES` and `BUG FIXES AND MINOR IMPROVEMENTS` headings, `# Changes in version` version headings, and `-` bullets. The preview shows this block:
 
 ```markdown
 # Changes in version 1.20.0
 
-## NEW FEATURES
-
-- `importData()` accepts `TreeSummarizedExperiment` input (#45, @contributor)
-
 ## SIGNIFICANT USER-VISIBLE CHANGES
 
 - `returnSamples()` now requires an `assay` argument
+
+## NEW FEATURES
+
+- `importData()` accepts `TreeSummarizedExperiment` input (#45, @contributor)
 
 ## BUG FIXES AND MINOR IMPROVEMENTS
 
 - Internal changes to sample lookup
 ```
 
-The preview flags the last two entries as drafted from diffs, not commit messages. It also flags the new required `assay` argument as a breaking change on a released function, and recommends giving `assay` a default that keeps the old behaviour. The entry stays under `SIGNIFICANT USER-VISIBLE CHANGES` only once the user confirms the break is deliberate.
+Below the block, the preview lists `SIGNIFICANT USER-VISIBLE CHANGES` as an added heading and flags the `returnSamples()` and sample-lookup entries as drafted from diffs, not commit messages. It flags the new required `assay` argument as a breaking change on a released function and recommends a default that keeps the old behaviour. If the user adds the default, the entry becomes `` `returnSamples()` gains an `assay` argument `` under `NEW FEATURES`, and the added heading is dropped.
 
 ### Example 2: New submission with pre-release headings
 
