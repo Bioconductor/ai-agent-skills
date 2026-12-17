@@ -22,3 +22,7 @@ scratch/
 
 # Built plugin archives (scripts/build_claude_plugins.py)
 dist/
+
+# Python bytecode
+__pycache__/
+*.pyc
