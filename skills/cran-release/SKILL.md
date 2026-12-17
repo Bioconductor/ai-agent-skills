@@ -223,8 +223,14 @@ The tag and commits must exist on the repository that gets the release.
 The convention: title `<pkg> vX.Y.Z`, pre-release, body taken from the
 version's NEWS section plus a Full Changelog compare link.
 
+The heading is matched as a whole string, so `0.1.9` doesn't also pick up
+`0.1.90` or `0.1.9.1`; text after the version, such as a date, is allowed.
+
 ```sh
-awk '/^# <pkg> X.Y.Z/{f=1; next} /^# <pkg>/{f=0} f' NEWS.md > <tmp>/notes.md
+awk -v h="# <pkg> X.Y.Z" '$0 == h || index($0, h " ") == 1 {f = 1; next} /^# / {f = 0} f' \
+  NEWS.md > <tmp>/notes.md
+printf '\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' \
+  <repo> <prev_tag> vX.Y.Z >> <tmp>/notes.md
 gh release create vX.Y.Z -R <repo> --draft --prerelease --verify-tag \
   --title "<pkg> vX.Y.Z" --notes-file <tmp>/notes.md
 gh api repos/<repo>/releases --jq '.[] | select(.draft) | "\(.id) \(.tag_name)"'
